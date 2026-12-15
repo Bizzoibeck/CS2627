@@ -8,8 +8,8 @@ Materialsammlung für Module des WS 2026/27 an der Uni Bonn (Informatik 4). Die 
 
 | Ordner | Modul | Kursseite | Anki-Deck | Lösungsordner |
 |---|---|---|---|---|
-| `sysprog/` | Systemnahe Programmierung (BA-INF 034/129) | [Link](https://net.cs.uni-bonn.de/de/wg/cs/lehre/ws-202627/sysprog/) | `Sysprog` | ja |
-| `kivs/` | Kommunikation in verteilten Systemen (BA-INF 101) | [Link](https://net.cs.uni-bonn.de/de/wg/cs/lehre/ws-202627/kommunikation-in-verteilten-systemen/) | `KIVS` | nein (Bearbeitung in separaten GitLab-Repos) |
+| `sysprog/` | Systemnahe Programmierung (BA-INF 034/129) | [Vorlesung](https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/ws-202627/sysprog), [Kursmaterial](https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/kursmaterial/ws-202627/sysprog) | `Sysprog` | ja |
+| `kivs/` | Kommunikation in verteilten Systemen (BA-INF 101) | [Vorlesung](https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/ws-202627/kivs), [Kursmaterial](https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/kursmaterial/ws-202627/kivs) | `KIVS` | nein (Bearbeitung in separaten GitLab-Repos) |
 
 Die wichtigsten Kursinfos (Termine, Fristen, Bewertung, Klausur) stehen in `<modul>/README.md`.
 
@@ -17,14 +17,14 @@ Die wichtigsten Kursinfos (Termine, Fristen, Bewertung, Klausur) stehen in `<mod
 
 | Pfad | Inhalt |
 |---|---|
-| `courses.conf` | Ein Modul pro Zeile: `ordner\|kurs-url\|anki-deck\|lösungsordner (ja/nein)` |
+| `courses.conf` | Ein Modul pro Zeile: `ordner\|kursmaterial-url\|anki-deck\|lösungsordner (ja/nein)` |
 | `<modul>/Folien/` | Vorlesungsfolien |
 | `<modul>/Übungszettel/` | Übungsblätter |
 | `<modul>/Altklausuren/` | Altklausuren (bei SysProg zusätzlich die Signaturenliste) |
 | `<modul>/Material/` | Zusatzmaterial |
 | `<modul>/lösungen/übungszettel_NN/` | Eigene Bearbeitung der Übungsblätter (nur Module mit Lösungsordner = ja). In `vorgabe/` liegen die in das PDF eingebetteten Dateien |
 | `<modul>/anki/LOG.md` | Protokoll, für welche Vorlesungen bereits Anki-Karten ergänzt wurden |
-| `scripts/sync.sh` | Lädt neue oder geänderte Dateien aller Module (oder `sync.sh <ordner>`) und sortiert sie nach URL-Pfad ein. Legt bei Bedarf Lösungsordner an |
+| `scripts/sync.sh` | Lädt neue oder geänderte Dateien aller Module (oder `sync.sh <ordner>`) von den Kursmaterial-Seiten (Dateien hinter Sciebo-Links) und sortiert sie nach der Abschnittsüberschrift der Seite ein (Folien, Übungen, Klausuren, sonst `Material/`). Legt bei Bedarf Lösungsordner an |
 | `scripts/check-sync.sh` | Führt `sync.sh` aus, wenn der letzte erfolgreiche Abgleich (`.last_sync`) mindestens 3 Tage zurückliegt |
 | `.claude/settings.json` | Claude-Code-Hook: ruft `check-sync.sh` bei jeder neuen Nutzeranfrage auf |
 
@@ -50,8 +50,8 @@ Der Nutzer muss immer genau wissen, was er abgibt, und will selbst auf die Lösu
 
 ## Zugangsdaten
 
-- **Die Kursseiten sind nur noch aus dem Informatik-Netz bzw. per VPN erreichbar.** Schlägt ein Abgleich mit „Kursseite nicht erreichbar“ fehl, dem Nutzer **sofort und direkt sagen, dass er den VPN einschalten soll**, und danach erneut synchronisieren. Nicht auf Umwegen (Websuche, Archive) suchen.
-- Im Uni-Netz oder per VPN ist kein Login nötig. Von außerhalb liest `sync.sh` die Zugangsdaten aus `.env` (Vorlage: `.env.example`): standardmäßig `SYSPROG_USER`/`SYSPROG_PASS`, pro Modul überschreibbar mit `<ORDNER>_USER`/`<ORDNER>_PASS` (z. B. `KIVS_USER`).
+- **Die Kursmaterial-Seiten sind nur aus dem Informatik-Netz bzw. per VPN erreichbar** (seit dem Umzug auf `www.net.cs.uni-bonn.de` im November 2026; die alten Seiten unter `net-old.cs.uni-bonn.de` werden nicht mehr aktualisiert). Schlägt ein Abgleich mit „Kursseite nicht erreichbar“ fehl, dem Nutzer **sofort und direkt sagen, dass er den VPN einschalten soll**, und danach erneut synchronisieren. Nicht auf Umwegen (Websuche, Archive) suchen.
+- Im Uni-Netz oder per VPN ist kein Login nötig; die Sciebo-Links sind öffentlich. Falls doch ein Login gefragt ist, liest `sync.sh` die Zugangsdaten aus `.env` (Vorlage: `.env.example`): standardmäßig `SYSPROG_USER`/`SYSPROG_PASS`, pro Modul überschreibbar mit `<ORDNER>_USER`/`<ORDNER>_PASS` (z. B. `KIVS_USER`).
 - `.env` ist gitignored. **Zugangsdaten niemals committen** und nicht in README, AGENTS.md oder andere getrackte Dateien schreiben.
 - Auf einem neuen Rechner: `cp .env.example .env` und die Werte eintragen. Der Nutzer kennt sie, sie stammen aus der 1. Vorlesung.
 
@@ -59,7 +59,7 @@ Der Nutzer muss immer genau wissen, was er abgibt, und will selbst auf die Lösu
 
 - Dateinamen vom Server unverändert übernehmen. Einzige Ausnahme: `gitignore` wird zu `Material/gitignore.txt`.
 - Alte Versionen von Folien (z. B. `…_v1012…` neben `…_v1019…`) nicht löschen, ohne den Nutzer zu fragen.
-- **Neues Modul:** Zeile in `courses.conf` ergänzen, `./scripts/sync.sh <ordner>` ausführen, `<ordner>/README.md` und `<ordner>/anki/LOG.md` anlegen, das Anki-Deck anlegen und die Tabelle oben ergänzen. Landen Dateien fälschlich in `Material/`, das Muster in `target_dir()` in `sync.sh` erweitern.
+- **Neues Modul:** Zeile in `courses.conf` ergänzen, `./scripts/sync.sh <ordner>` ausführen, `<ordner>/README.md` und `<ordner>/anki/LOG.md` anlegen, das Anki-Deck anlegen und die Tabelle oben ergänzen. Landen Dateien fälschlich in `Material/`, die Schlüsselwörter für die Abschnittsüberschriften in `target_dir()` in `sync.sh` erweitern.
 
 ### Lösungsordner
 

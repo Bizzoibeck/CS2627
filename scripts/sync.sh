@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Lädt alle Materialien (PDFs, Zusatzdateien) der Kursseiten aus courses.conf herunter.
-# Neue oder auf dem Server geänderte Dateien werden geholt, vorhandene übersprungen.
+# Lädt alle Materialien (PDFs, Zusatzdateien) der Kursmaterial-Seiten aus courses.conf herunter.
+# Die Dateien liegen hinter Sciebo-Freigabelinks; einsortiert wird nach der h2-Überschrift,
+# unter der der Link steht. Neue oder geänderte Dateien werden geholt, vorhandene übersprungen.
 # Aufruf: ./scripts/sync.sh [ordner ...]   (ohne Argument: alle Module)
 # Zugangsdaten (falls außerhalb des Uni-Netzes nötig) kommen aus .env:
 # <ORDNER>_USER/_PASS (z. B. KIVS_USER), sonst SYSPROG_USER/_PASS als Standard.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BASE_URL="https://net.cs.uni-bonn.de/"
+SCIEBO_DAV="https://uni-bonn.sciebo.de/public.php/dav/files"
 
 # Datei-Zeitstempel (Sekunden) – macOS (BSD stat) und Linux (GNU stat)
 mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
@@ -15,11 +16,12 @@ mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
 # shellcheck disable=SC1091
 [[ -f "$ROOT/.env" ]] && source "$ROOT/.env"
 
+# Zielordner anhand der Abschnittsüberschrift (h2) auf der Kursmaterial-Seite
 target_dir() {
   case "$1" in
-    */Folien/*|*/Slides/*|*/Vorlesung/*)          echo "Folien" ;;
-    */UeZettel/*|*/Uebung*/*|*/Exercise*/*)       echo "Übungszettel" ;;
-    */Altklausuren/*|*/Klausur*/*)                echo "Altklausuren" ;;
+    *Folien*|*Präsentation*|*Slides*)             echo "Folien" ;;
+    *Übung*|*Uebung*|*Exercise*)                  echo "Übungszettel" ;;
+    *Klausur*)                                    echo "Altklausuren" ;;
     *)                                            echo "Material" ;;
   esac
 }
@@ -72,27 +74,41 @@ sync_course() {
     return 1
   fi
 
-  local new=0 path dir name out before after
-  while read -r path; do
-    [[ -n "$path" ]] || continue
-    dir="$ROOT/$id/$(target_dir "$path")"
-    mkdir -p "$dir"
-    name="$(basename "$path")"
+  local new=0 token section="" share headers name dir out before after
+  while read -r token; do
+    if [[ "$token" == "<h2"* ]]; then
+      section="$token"
+      continue
+    fi
+    share="$SCIEBO_DAV/${token##*/}"
+    # Dateiname steht nur im Content-Disposition-Header der Freigabe
+    headers="$(curl -sfI -m 30 "$share" | tr -d '\r')" \
+      || { echo "FEHLER [$id]: Freigabe nicht erreichbar: $token" >&2; continue; }
+    name="$(sed -n 's/^[Cc]ontent-[Dd]isposition:.*filename="\([^"]*\)".*/\1/p' <<< "$headers")"
+    name="$(basename "$name")"
+    [[ -n "$name" && "$name" != "." && "$name" != ".." ]] \
+      || { echo "FEHLER [$id]: Kein Dateiname (Ordnerfreigabe?): $token" >&2; continue; }
     [[ "$name" == "gitignore" ]] && name="gitignore.txt"
+    dir="$(target_dir "$section")"
+    # Quellcode-ZIPs u. Ä. im Folien-Abschnitt gehören zum Zusatzmaterial
+    [[ "$dir" == "Folien" && "$name" != *.pdf ]] && dir="Material"
+    dir="$ROOT/$id/$dir"
+    mkdir -p "$dir"
     out="$dir/$name"
     before="$( [[ -f "$out" ]] && mtime "$out" || echo 0 )"
     if [[ -f "$out" ]]; then
-      curl -sfL ${auth[@]+"${auth[@]}"} -R -z "$out" "$BASE_URL$path" -o "$out"
+      curl -sfL -R -z "$out" "$share" -o "$out"
     else
-      curl -sfL ${auth[@]+"${auth[@]}"} -R "$BASE_URL$path" -o "$out"
-    fi || { echo "FEHLER [$id]: Download fehlgeschlagen: $path" >&2; continue; }
+      curl -sfL -R "$share" -o "$out"
+    fi || { echo "FEHLER [$id]: Download fehlgeschlagen: $token" >&2; continue; }
     after="$(mtime "$out")"
     if [[ "$before" != "$after" ]]; then
       echo "NEU/AKTUALISIERT: ${out#$ROOT/}"
       new=$((new + 1))
     fi
-  done < <(grep -oE 'href="fileadmin/[^"]+\.[A-Za-z0-9]+"|href="fileadmin/[^"]+/gitignore"' "$page" \
-            | sed 's/^href="//; s/"$//' | sort -u)
+  done < <(tr '\n' ' ' < "$page" \
+            | grep -oE '<h2[^>]*>[^<]*</h2>|https://uni-bonn\.sciebo\.de/s/[A-Za-z0-9]+' \
+            | sed -E 's/<h2[^>]*>[[:space:]]*/<h2>/; s/[[:space:]]*<\/h2>//' | awk '!seen[$0]++')
 
   [[ "$solutions" == "ja" ]] && make_solution_dirs "$id"
   echo "Fertig [$id]: $new neue/aktualisierte Datei(en)."

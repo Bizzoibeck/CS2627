@@ -42,9 +42,10 @@ SysProg hat zusätzlich `lösungen/übungszettel_NN/` für die eigene Bearbeitun
 
 | Fällig | Modul | Blatt |
 |---|---|---|
-| **Fr 13.11.2026, 23:59** | **KIVS** | **Übungszettel 03** (Präsentation 16.–18.11.) |
-| Fr 13.11.2026, 23:59 | SysProg | Übungsblatt 4 (Vorführung 16.–20.11.) |
-| Fr 20.11.2026, 23:59 | SysProg | Übungsblatt 5 (Vorführung 23.–27.11.) |
+| **Fr 11.12.2026, 23:59** | **KIVS** | **Übungszettel 07** (Präsentation 14.–16.12.) |
+| Fr 11.12.2026, 23:59 | SysProg | Übungsblatt 8 (Vorführung 14.–18.12.) |
+| Fr 18.12.2026, 23:59 | KIVS | Übungszettel 08 (Präsentation 11.–13.01.) |
+| Fr 18.12.2026, 23:59 | SysProg | Übungsblatt 9 (Vorführung 11.–15.01.) |
 
 In der Regel: SysProg-Blätter sind freitags 23:59 fällig, 9 Tage nach Erscheinen. KIVS-Blätter erscheinen donnerstags, Abgabe meist freitags 23:59. Details stehen in der jeweiligen Modul-README.
 
@@ -71,7 +72,7 @@ Das Skript liest die Kursseiten aus [courses.conf](courses.conf) und lädt nur n
 ## Neuer Rechner
 
 ```bash
-cp .env.example .env   # Login/Passwort eintragen, nur außerhalb des Uni-Netzes nötig
+cp .env.example .env   # Login/Passwort eintragen, normalerweise nicht nötig (VPN reicht)
 ```
 
 `.env` ist gitignored. Die Skripte laufen unter macOS und Linux.

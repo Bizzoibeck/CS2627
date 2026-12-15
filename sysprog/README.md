@@ -1,7 +1,8 @@
 # Systemnahe Programmierung (BA-INF 034/129) – WS 2026/27
 
 Universität Bonn, Institut für Informatik 4
-Webseite: <https://net.cs.uni-bonn.de/de/wg/cs/lehre/ws-202627/sysprog/> (Alias: `sysprog.net.cs.uni-bonn.de`)
+Webseite: <https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/ws-202627/sysprog>
+Kursmaterial (nur per VPN): <https://www.net.cs.uni-bonn.de/de/ag/ks/lehre/kursmaterial/ws-202627/sysprog>
 
 ## Ordnerstruktur
 
@@ -96,7 +97,23 @@ Literatur: Kernighan & Ritchie *The C Programming Language*; [C von A bis Z](htt
 | 10.11.2026 | Übungsblatt 5 (Speicherverwaltung `mymalloc`/`myfree`/`mycalloc` mit Free-Liste, glibc-Funktionen aus Assembler, Fibonacci rekursiv in 64-Bit-Assembler); Folien Kap. 2.2 Threads |
 | 16.–20.11.2026 | Vorführung Blatt 4 |
 | **20.11.2026 23:59** | **Abgabe Blatt 5** |
+| 17.11.2026 | Übungsblatt 6 (Prozessunterbrechungen messen, Speicherlayout von Prozessen, `fork` und `exec`, Eigenschaften von Threads) |
 | 23.–27.11.2026 | Vorführung Blatt 5 |
+| **27.11.2026 23:59** | **Abgabe Blatt 6** |
+| 30.11.–04.12.2026 | Vorführung Blatt 6 |
+| 24.11.2026 | Übungsblatt 7 (Thread-sicheres Skalarprodukt `dotprod.c`, …; Bonus Shellcode) |
+| 01.12.2026 | Übungsblatt 8 (Read-Write-Locks mit Mutexes und Condition Variables, …) |
+| **04.12.2026 23:59** | **Abgabe Blatt 7** |
+| 08.12.2026 | Übungsblatt 9 (IPC: Shellprogrammierung mit Pipes, …); Bonusprojekt Shell ohne Standardbibliothek; Folien Kap. 2.3 IPC |
+| 07.–11.12.2026 | Vorführung Blatt 7 |
+| **11.12.2026 23:59** | **Abgabe Blatt 8** |
+| 14.–18.12.2026 | Vorführung Blatt 8 |
+| **18.12.2026 23:59** | **Abgabe Blatt 9** |
+| 15.12.2026 | Zwischenzettel (nur Bonuspunkte: Würfelspiel mit Barriers, …) |
+| 21.–23.12.2026, 07.–08.01.2027 | Tutorien fallen aus |
+| 11.–15.01.2027 | Vorführung Blatt 9 |
+| **08.01.2027 23:59** | **Abgabe Zwischenzettel** (keine Vorstellung, Fragen in den Tutorien 11.–15.01.) |
+| **29.01.2027 23:59** | **Abgabe Bonusprojekt Shell** (Ordner `blatt15`, Vorführung 01.–05.02.2027) |
 | ab 02.11.2026 | regelmäßige Übungen und Vorführungen |
 | 02.02.2027 | letzte Vorlesung |
 | **17.02.2027** | **Klausur, 1. Termin** (11–14 Uhr) |
