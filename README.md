@@ -11,6 +11,12 @@
 - [ ] **SysProg Blatt 4** ([Blatt](sysprog/Übungszettel/Uebungsblatt04.pdf), [Ordner](sysprog/lösungen/übungszettel_04)): gdb mit Assembler, Matrixaddition, Adressierung, `fork()`, **A5 Speicherverwaltung (klausurrelevant!)**. Frist Fr 13.11., nur zur Übung
 - [ ] **KIVS Zettel 03** ([Blatt](kivs/Übungszettel/kivs2026ex03.pdf)): Dezibel-Umrechnung (praktisch), Nyquist-Plot, Fourier. Abgabe **Fr 13.11., 23:59**, im GitLab-Repo (zählt für die Zulassung)
 - [ ] **SysProg Blatt 5** ([Blatt](sysprog/Übungszettel/Uebungsblatt05.pdf), [Ordner](sysprog/lösungen/übungszettel_05)): `mymalloc`/`myfree`/`mycalloc`, glibc aus Assembler, Fibonacci rekursiv in Assembler. Frist Fr 20.11., nur zur Übung
+- [ ] **Über Weihnachten (24.12.–06.01.) nachholen:**
+  - SysProg Kap. 2.3 IPC ([Folien](sysprog/Folien/Kapitel_2-Teil-3_IPC_WS2627.pdf)): Pipes, Message Queues, Shared Memory, Semaphoren, Signale. In der VL kaum gehört, Threads sitzen
+  - KIVS-Folien ab Kap. 1.5 bis Kap. 3 ([Folien](kivs/Folien)): Zettel sind gemacht, Vorlesungen nicht nachgearbeitet
+- [ ] **Ab Januar: Anki-Karten nachziehen** (Klausuren Mi 17.02. SysProg, Fr 19.02. KIVS):
+  - SysProg ab Kap. 2.2 Threads Folie 28 + Kap. 2.3 IPC
+  - KIVS ab Kap. 1.5 bis zum aktuellen Stand (Kap. 4)
 
 ## Vor der Klausur nachholen
 
